@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barber screen</title>
+<meta name="theme-color" content="#0E1822">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="demo" class="demo-bar" hidden>Demo mode: PIN is 1234 and data stays on this device.</div>
+<header class="bhead"><div class="wrap">
+  <a href="index.html" class="brand" style="color:#fff"><span class="pole-ico" aria-hidden="true"></span><span id="brand">Barber screen</span></a>
+  <div class="acts" id="topacts" hidden><span class="mute" id="clock" style="color:#aebac5"></span><button class="btn btn-line btn-sm" id="out">Log out</button></div>
+</div></header>
+
+<main class="wrap">
+  <div class="panel gate" id="gate">
+    <h3 style="margin-bottom:14px">Barber login</h3>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+    <div class="err" id="perr" role="alert"></div>
+    <button class="btn btn-ink btn-block" id="pgo" style="margin-top:16px">Open today</button>
+  </div>
+
+  <div id="app" hidden style="padding:8px 0 80px">
+    <div class="stats" id="stats"></div>
+    <div class="cols">
+      <div><div class="sub">Walk-in queue</div><div id="q"></div></div>
+      <div><div class="sub">Appointments today</div><div id="a"></div></div>
+    </div>
+    <div class="panel" style="margin-top:30px">
+      <div class="sub" style="margin-top:0">Schedule</div>
+      <div id="blocks"></div>
+      <div class="fields" style="margin-top:14px;grid-template-columns:1fr 1fr 1.4fr">
+        <div><label for="b1">Block from</label><input id="b1" type="time"></div><div><label for="b2">Until</label><input id="b2" type="time"></div><div><label for="bnote">Note</label><input id="bnote" placeholder="Lunch"></div>
+      </div>
+      <div class="acts" style="margin-top:14px"><button class="btn btn-ink btn-sm" id="bk">Block this time</button><button class="btn btn-ghost btn-sm" id="pause"></button></div>
+      <p class="hint">Blocked times disappear from online booking straight away. Pausing stops new bookings and queue joins.</p>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<script src="config.js"></script><script src="api.js"></script><script src="barber.js"></script>
+</body>
+</html>

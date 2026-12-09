@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fade &amp; Co. | Book a cut or join the queue</title>
+<meta name="description" content="Book a barber appointment or join the walk-in queue from your phone.">
+<meta name="theme-color" content="#0E1822">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="demo" class="demo-bar" hidden>Demo mode: bookings stay on this device only.</div>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><span class="pole-ico" aria-hidden="true"></span><span id="brand">Fade &amp; Co.</span></a>
+    <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#book">Book</a><a href="#queue">Walk-in queue</a><a href="#visits">My visits</a><a href="#visit">Visit</a>
+      <a href="#book" class="btn btn-brass btn-sm magnet">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" data-spot>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">Fade<span>&amp; Co.</span></h1>
+      <p class="lede" id="tag">Book a chair or join the line from your phone.</p>
+      <div class="cta"><a href="#book" class="btn btn-brass magnet">Book a time</a><a href="#queue" class="btn btn-line magnet">Join the queue</a></div>
+    </div>
+    <aside class="live tilt" aria-live="polite" id="live">
+      <h3><span class="dot off" id="dot"></span><span id="chair">Checking the chair…</span></h3>
+      <div class="big" id="nextbig">&nbsp;</div><div class="mute" style="color:#aebac5" id="nextsub">Next opening</div>
+      <div class="row"><div><b id="lw">–</b><span>waiting now</span></div><div><b id="lm">–</b><span>min wait if you join</span></div></div>
+    </aside>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30s480 50 720 0V70H0Z"/></svg>
+</section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head reveal"><h2>Services</h2><p>Pick one to start your booking.</p></div>
+  <div class="svc-grid" id="svcs"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+</div></section>
+
+<section id="book" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><h2>Book a time</h2><p>Four quick steps. You’ll get a booking code on screen, so take a screenshot.</p></div>
+  <div class="panel reveal"><div class="steps" id="steps">
+    <div class="step" id="s1"><h3><b>1</b>Service</h3><div class="chips" id="chips"></div></div>
+    <div class="step locked" id="s2"><h3><b>2</b>Day</h3><div class="days" id="days"></div></div>
+    <div class="step locked" id="s3"><h3><b>3</b>Time</h3><div class="times" id="times"><span class="empty">Choose a service and day first.</span></div></div>
+    <div class="step locked" id="s4"><h3><b>4</b>Your details</h3>
+      <div class="fields"><div><label for="bn">Name</label><input id="bn" autocomplete="name"></div><div><label for="bp">Phone number</label><input id="bp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+      <div class="hint">We only use your phone number to find your booking and visits.</div>
+      <div class="err" id="berr" role="alert"></div>
+      <button class="btn btn-ink btn-block magnet" id="bgo" style="margin-top:18px">Confirm booking</button>
+    </div>
+  </div>
+  <div id="bdone" hidden></div></div>
+</div></section>
+
+<section id="queue" style="background:#E8ECEF"><div class="wrap two">
+  <div class="reveal"><div class="sec-head" style="margin-bottom:0"><h2>Walk-in queue</h2><p>Skip the waiting room. Join from your phone and head over when your turn is close.</p></div></div>
+  <div class="panel reveal" id="qbox">
+    <div id="qform">
+      <div class="fields"><div class="full"><label for="qs">Service</label><select id="qs"></select></div><div><label for="qn">Name</label><input id="qn" autocomplete="name"></div><div><label for="qp">Phone number</label><input id="qp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+      <div class="err" id="qerr" role="alert"></div>
+      <button class="btn btn-ink btn-block magnet" id="qgo" style="margin-top:18px">Join the queue</button>
+      <button class="btn btn-ghost btn-block btn-sm" id="qchk" style="margin-top:10px">Already in line? Check my place</button>
+    </div>
+    <div id="qlive" hidden></div>
+  </div>
+</div></section>
+
+<section id="visits"><div class="wrap two">
+  <div class="reveal"><div class="sec-head" style="margin-bottom:0"><h2>My visits</h2><p>Every completed cut earns a stamp. Collect <b id="every">10</b> and the next cut is free.</p></div></div>
+  <div class="panel reveal">
+    <label for="mp">Phone number</label><input id="mp" type="tel" inputmode="tel" autocomplete="tel">
+    <div class="err" id="merr" role="alert"></div>
+    <button class="btn btn-ink btn-block magnet" id="mgo" style="margin-top:16px">Check my visits</button>
+    <div id="mres"></div>
+  </div>
+</div></section>
+
+<section id="visit" class="visit"><div class="wrap grid reveal">
+  <div><h3>Opening hours</h3><div class="hrs" id="hrs"></div></div>
+  <div><h3>Find us</h3><p id="addr"></p><p id="tel" style="margin-top:6px"></p></div>
+  <div><h3>Good to know</h3><p>Bookings can be changed up to 1 hour before your time. After that, please call the shop.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> <span id="fname">Fade &amp; Co.</span></span><a href="barber.html">Barber login</a></div></footer>
+<button id="up" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+<script src="config.js"></script><script src="api.js"></script><script src="effects.js"></script><script src="app.js"></script>
+</body>
+</html>
